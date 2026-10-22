@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
 
 function UserCard(props) {
-    const {name, email, street, city} = props;
+    // Tambahkan ...rest di sini
+    const { name, email, street, city, ...rest } = props;
     const [clicked, setClicked] = useState(false);
 
-    // Fungsi handler
+    console.log(Object.entries(rest));
+
     function handleClick() {
         setClicked(true);
     }
@@ -18,10 +20,18 @@ function UserCard(props) {
       <p className="text-gray-600">
         <span className="font-medium">Address:</span> {street}, {city}
       </p>
+
+      {/* Menampilkan data tambahan dari rest */}
+      {Object.entries(rest).map(([key, value]) => (
+        <p key={key} className="text-gray-600">
+          <span className="font-medium capitalize">{key}:</span> {value}
+        </p>
+      ))}
+      
       <button 
-        className={`${clicked ? "bg-special-green" : "bg-gray-01"} text-white p-2 rounded-md`} 
-        onClick={() => setClicked(true)}
-        >
+        className={`${clicked ? "bg-special-green" : "bg-gray-01"} text-white p-2 rounded-md mt-4`} 
+        onClick={handleClick}
+      >
         {clicked ? "Tombol sudah diklik" : "Silahkan Klik"}
       </button>
     </div>
