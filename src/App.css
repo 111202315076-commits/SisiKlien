@@ -7,6 +7,7 @@ html {
 
 @import "tailwindcss";
 
+/* stylelint-disable-next-line at-rule-no-unknown -- @theme is a valid Tailwind CSS v4 directive. */
 @theme {
   --font-body: "Inter", sans-serif;
   --font-poppins: "Poppins", sans-serif;

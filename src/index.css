@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@theme {
+  --color-special-green: #22c55e;
+  --color-gray-01: #9ca3af;
+}
