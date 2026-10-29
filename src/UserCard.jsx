@@ -1,39 +1,54 @@
 import React, { useState } from 'react'
 
 function UserCard(props) {
-    // Tambahkan ...rest di sini
-    const { name, email, street, city, ...rest } = props;
+    const { title, body, name, email, street, city, ...rest } = props;
     const [clicked, setClicked] = useState(false);
 
-    console.log(Object.entries(rest));
-
     function handleClick() {
-        setClicked(true);
+        setClicked(!clicked);
     }
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow hover:shadow-md transition-shadow">
-      <h2 className="text-xl font-semibold text-gray-800 mb-2">{name}</h2>
-      <p className="text-gray-600">
-        <span className="font-medium">Email:</span> {email}
-      </p>
-      <p className="text-gray-600">
-        <span className="font-medium">Address:</span> {street}, {city}
-      </p>
+    <div 
+      onClick={handleClick}
+      className={`${
+        clicked ? "bg-blue-100" : "bg-white"
+      } p-6 rounded-lg shadow hover:shadow-md transition-shadow cursor-pointer flex flex-col justify-between`}
+    >
+      <div>
+        {}
+        {title && (
+          <h2 className="text-lg font-bold text-gray-800 mb-2 leading-snug">
+            {title}
+          </h2>
+        )}
+        {body && (
+          <p className="text-gray-600 text-sm leading-relaxed">
+            {body}
+          </p>
+        )}
 
-      {/* Menampilkan data tambahan dari rest */}
-      {Object.entries(rest).map(([key, value]) => (
-        <p key={key} className="text-gray-600">
-          <span className="font-medium capitalize">{key}:</span> {value}
-        </p>
-      ))}
-      
-      <button 
-        className={`${clicked ? "bg-special-green" : "bg-gray-01"} text-white p-2 rounded-md mt-4`} 
-        onClick={handleClick}
-      >
-        {clicked ? "Tombol sudah diklik" : "Silahkan Klik"}
-      </button>
+        {}
+        {name && <h2 className="text-xl font-semibold text-gray-800 mb-2">{name}</h2>}
+        {email && (
+          <p className="text-gray-600">
+            <span className="font-medium">Email:</span> {email}
+          </p>
+        )}
+        {(street || city) && (
+          <p className="text-gray-600">
+            <span className="font-medium">Address:</span> {street}, {city}
+          </p>
+        )}
+
+        {}
+        {Object.entries(rest).length > 0 &&
+          Object.entries(rest).map(([key, value]) => (
+            <p key={key} className="text-gray-600">
+              <span className="font-medium capitalize">{key}:</span> {value}
+            </p>
+          ))}
+      </div>
     </div>
   );
 }
