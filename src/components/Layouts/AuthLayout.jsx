@@ -10,19 +10,7 @@ function AuthLayout(props) {
         {/* container start */}
         <div className="w-full max-w-sm">
           <Logo />
-          <h1 className="text-xl font-bold text-center mt-6 mb-6 text-defaultBlack">
-            Create an account
-          </h1>
-          {children}
-          {/* form */}
-          <div className="mt-4 flex justify-center">
-            <p className="text-sm text-gray-03">
-              Already have an account?{" "}
-              <a href="#" className="text-primary font-bold">
-                Sign in here
-              </a>
-            </p>
-          </div>
+          <div className="mt-16">{children}</div>
         </div>
         {/* container end */}
       </main>

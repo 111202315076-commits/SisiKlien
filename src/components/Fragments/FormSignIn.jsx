@@ -1,19 +1,12 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import LabeledInput from "../Elements/LabeledInput";
+import CheckBox from "../Elements/CheckBox";
 import Button from "../Elements/Button";
 
 function FormSignIn() {
   return (
     <form action="">
-      <div className="mb-6">
-        <LabeledInput
-          label="Name"
-          type="text"
-          placeholder="Full Name"
-          name="name"
-          id="name"
-        />
-      </div>
       <div className="mb-6">
         <LabeledInput
           label="Email Address"
@@ -33,23 +26,23 @@ function FormSignIn() {
         />
       </div>
       <div className="mb-3">
-        <p className="text-xs text-gray-03">
-          By continuing, you agree to our{" "}
-          <a href="#" className="text-primary">
-            terms of service.
-          </a>
-        </p>
+        <CheckBox
+          label="Keep me signed in"
+          id="status"
+          type="checkbox"
+          name="status"
+        />
       </div>
-      <Button>Sign up</Button>
+      <Button>Login</Button>
 
       {/* teks start */}
       <div className="my-9 px-7 flex flex-col justify-center items-center text-xs text-gray-03 relative">
         <div className="border border-gray-05 w-full"></div>
-        <div className="px-2 bg-special-mainBg absolute">or sign up with</div>
+        <div className="px-2 bg-special-mainBg absolute">or sign in with</div>
       </div>
       {/* teks end */}
 
-      {/* sign up with google start */}
+      {/* sign in with google start */}
       <div className="mb-8">
         <Button type="button" variant="secondary">
           <span className="flex items-center justify-center">
@@ -81,7 +74,13 @@ function FormSignIn() {
           </span>
         </Button>
       </div>
-      {/* sign up with google end */}
+      {/* sign in with google end */}
+
+      <div className="mt-4 flex justify-center">
+        <Link to="/register" className="text-primary font-bold text-sm">
+          Create an account
+        </Link>
+      </div>
     </form>
   );
 }
