@@ -7,7 +7,7 @@ import {
 import * as React from "react";
 import { ThemeContext } from "../../context/themeContext.jsx";
 
-function GaugePointer() {
+function GaugePointer({ color }) {
   const { valueAngle, outerRadius, cx, cy } = useGaugeState();
 
   if (valueAngle === null) {
@@ -22,10 +22,10 @@ function GaugePointer() {
 
   return (
     <g>
-      <circle cx={cx} cy={cy} r={5} fill="red" />
+      <circle cx={cx} cy={cy} r={5} fill={color} />
       <path
         d={`M ${cx} ${cy} L ${target.x} ${target.y}`}
-        stroke="red"
+        stroke={color}
         strokeWidth={3}
       />
     </g>
@@ -50,7 +50,7 @@ export default function CompositionExample(props) {
       })}
     >
       <GaugeReferenceArc />
-      <GaugeValueArc sx={{ fill: theme.color}} />
+      <GaugeValueArc sx={{ fill: theme.color }} />
       <GaugePointer color={theme.color} />
     </GaugeContainer>
   );
